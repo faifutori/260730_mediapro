@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地層日記 — 感情の堆積</title>
+<link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="emoLabel"></div>
+<div id="toast"></div>
+
+<header>
+  <h1>地層日記</h1>
+  <div class="meta" id="metaDate"></div>
+  <div class="meta" id="metaLayers"></div>
+  <div class="tools">
+    <button id="btnSerial" hidden title="Arduinoのアーケードボタンと接続します（Chrome / Edge）">ボタン接続</button>
+    <button id="btnDir" hidden title="選んだフォルダへ day.json を自動保存します（Chrome / Edge）">フォルダ保存</button>
+    <button id="btnExport" title="記録全体をJSONファイルとしてダウンロードします">書き出し</button>
+    <button id="btnImport" title="書き出したJSONファイルから記録を復元します">読み込み</button>
+    <button id="btnPreview" title="今日の分が層になった姿を確認します（データは変更しません）">地層化プレビュー</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+</header>
+
+<div id="hint">1 — 感情をえらぶ ／ 2 — 粒をふらせる</div>
+<div id="status"></div>
+
+<script src="js/app.js?v=20"></script>
+</body>
+</html>

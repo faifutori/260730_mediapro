@@ -1,0 +1,64 @@
+:root{
+  --ink:#FFFFFF;
+  --ink-dim:#B8B0A2;
+  --soil:#14100B;
+}
+*{ margin:0; padding:0; box-sizing:border-box; border:none; box-shadow:none; }
+html,body{ height:100%; overflow:hidden; background:var(--soil); }
+body{
+  font-family:"Hiragino Mincho ProN","Yu Mincho","BIZ UDMincho","MS Mincho",serif;
+  color:var(--ink);
+}
+canvas#stage{ position:fixed; inset:0; display:block; }
+
+/* 画面中央: 選択中の感情名（「1」キーで表示・切替） */
+#emoLabel{
+  position:fixed; left:50%; top:38%;
+  transform:translate(-50%,-50%);
+  font-size:44px; font-weight:600; letter-spacing:.45em;
+  text-indent:.45em;               /* letter-spacing の右余白ぶんを補正して中央に */
+  text-align:center; pointer-events:none; user-select:none;
+  opacity:0; transition:opacity .5s ease, color .45s ease;
+}
+#emoLabel.show{ opacity:1; }
+
+/* 画面中央の案内表示 */
+#toast{
+  position:fixed; left:50%; top:52%;
+  transform:translate(-50%,-50%);
+  font-size:20px; letter-spacing:.2em; color:var(--ink);
+  text-align:center; pointer-events:none;
+  opacity:0; transition:opacity .35s ease;
+  padding:0 24px;
+}
+#toast.show{ opacity:1; }
+
+header{
+  position:fixed; top:0; left:0; right:0;
+  display:flex; align-items:baseline; gap:1.2em;
+  padding:18px 24px; pointer-events:none;
+}
+header h1{ font-size:17px; font-weight:600; letter-spacing:.35em; }
+header .meta{ font-size:12px; color:var(--ink-dim); letter-spacing:.12em; }
+header .tools{ margin-left:auto; pointer-events:auto; display:flex; gap:14px; }
+header .tools button{
+  background:none; color:var(--ink-dim); font:inherit; font-size:11px;
+  letter-spacing:.15em; cursor:pointer; opacity:.85;
+}
+header .tools button:hover, header .tools button.on{ color:var(--ink); }
+
+/* 画面下部: 操作ヒントとステータス */
+#hint{
+  position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+  font-size:12px; color:var(--ink-dim); letter-spacing:.25em;
+  pointer-events:none; user-select:none;
+}
+#status{
+  position:fixed; left:24px; bottom:20px;
+  font-size:11px; color:var(--ink-dim); letter-spacing:.08em;
+  pointer-events:none; min-height:14px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  #emoLabel, #toast{ transition:none; }
+}
